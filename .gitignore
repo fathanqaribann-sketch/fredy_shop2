@@ -1,22 +1,56 @@
-# Dart & Flutter
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+
+# IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Visual Studio Code
+.vscode/
+
+# Flutter/Dart
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
-build/
+/build/
 !/build/app/outputs/flutter-apk/app-release.apk
 
-# Logs
-*.log
-firebase-debug.log
+# Android
+/android/app/src/main/assets/flutter_assets/
+/android/app/build/
+/android/build/
+/android/.gradle/
+/android/key.properties
+/android/local.properties
 
-# IDE-specific
-.idea/
-.vscode/
-*.iml
-*.ipr
-*.iws
+# iOS
+/ios/Pods/
+/ios/Runner/Assets.xcassets/
+/ios/Runner/GeneratedPluginRegistrant.h
+/ios/Runner/GeneratedPluginRegistrant.m
+/ios/Flutter/App.framework
+/ios/Flutter/flutter_assets/
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/flutter_export_environment.sh
+/ios/Flutter/Generated.h
+/ios/Flutter/Generated.m
+/ios/Flutter/GeneratedPluginRegistrant.h
+/ios/Flutter/GeneratedPluginRegistrant.m
+/ios/ServiceDefinitions.json
 
-# Other
-.DS_Store
+# Build
+/build/
+!/build/app/outputs/flutter-apk/app-release.apk
