@@ -4,43 +4,41 @@
 
 Fredy Shop adalah aplikasi belanja seluler yang dirancang dengan indah, dibangun dengan Flutter. Aplikasi ini bertujuan untuk memberikan pengalaman pengguna yang modern, intuitif, dan menarik secara visual, mulai dari login hingga checkout. Aplikasi ini memiliki animasi yang halus, tipografi yang bersih, dan arsitektur yang kuat.
 
-## Gaya, Desain, dan Fitur
+## Gaya, Desain, dan Fitur (Versi Saat Ini)
 
-Versi ini mencakup fitur-fitur inti berikut:
-
-*   **Struktur Proyek:**
+*   **Struktur Proyek & Arsitektur:**
     *   Kode diatur berdasarkan fitur (`/lib/src/features`).
-    *   Menggunakan `go_router` untuk navigasi deklaratif.
-    *   Tema Terpusat dengan `google_fonts`.
+    *   Navigasi deklaratif yang kuat menggunakan `go_router`.
+    *   Manajemen state terpusat dengan `Provider` (untuk Tema dan Keranjang Belanja).
 
-*   **Layar Login (`login_screen.dart`):**
-    *   **Tata Letak Visual:** Desain yang bersih dan modern dengan latar belakang gradien.
-    *   **Animasi Lottie:** Menampilkan animasi `shopping_cart.json` yang menarik.
-    *   **Tipografi:** Menggunakan font kustom `GoogleFonts.oswald` untuk judul aplikasi "Fredy Shop" yang mencolok.
-    *   **Input Pengguna:** Kolom input email dan kata sandi yang telah ditata gayanya dengan ikon dan sudut membulat.
-    *   **Tombol:** Tombol "Login" yang ditinggikan dan ditata gayanya.
-    *   **Navigasi:** Logika dasar untuk menavigasi ke `/home` setelah login berhasil (saat ini tanpa validasi nyata).
+*   **Pengalaman Pengguna & UI:**
+    *   **Tema:** Tema Terpusat dengan `google_fonts` untuk mode Terang dan Gelap, dapat diganti oleh pengguna.
+    *   **Layar Login:** Antarmuka yang bersih dengan animasi *fade-in* yang stabil.
+    *   **Layar Beranda:** Menampilkan daftar produk dalam `GridView` yang responsif.
+    *   **Kartu Produk:** Desain kartu yang modern dan menarik secara visual dengan efek bayangan, gambar latar, dan overlay gradien untuk keterbacaan teks yang lebih baik.
 
-*   **Layar Beranda (`home_screen.dart`):**
-    *   Layar placeholder sederhana dengan tombol "Logout" untuk menavigasi kembali ke layar login.
+*   **Fungsionalitas E-Commerce Inti:**
+    *   **Detail Produk:** Pengguna dapat mengetuk produk untuk menavigasi ke layar detail khusus, yang menampilkan gambar, deskripsi, dan harga produk yang lebih besar.
+    *   **Keranjang Belanja:** Fungsionalitas penuh untuk menambahkan item ke keranjang belanja dari layar beranda dan layar detail produk.
+    *   **Layar Keranjang Belanja:** Layar khusus untuk melihat item yang telah ditambahkan ke keranjang.
 
-*   **Manajemen Tema (`main.dart`):**
-    *   Menggunakan `ThemeData` dengan `ColorScheme.fromSeed` untuk skema warna Material 3.
-    *   Mengintegrasikan `google_fonts` untuk `TextTheme` yang konsisten di seluruh aplikasi.
+---
 
-## Rencana Saat Ini: Membangun Kembali Animasi & Memastikan Stabilitas
+## Visi & Langkah Selanjutnya
 
-Tujuan utama sekarang adalah untuk dengan hati-hati mengintegrasikan kembali animasi ke dalam `login_screen.dart` sambil memastikan stabilitas aplikasi dan analisis kode yang bersih.
+Aplikasi ini sekarang memiliki fondasi yang kuat. Berikut adalah beberapa arah yang menarik untuk pengembangan di masa depan:
 
-1.  **Pulihkan Teks "Welcome Back!":**
-    *   Tambahkan kembali widget `Text` "Welcome Back!".
-    *   Gunakan `TextStyle` yang dijamin aman dari `null` (`theme.textTheme.titleLarge ?? const TextStyle()`) untuk menghindari kesalahan analisis sebelumnya.
-    *   Jalankan `flutter analyze` untuk mengonfirmasi tidak ada masalah.
+1.  **Integrasi Backend Penuh:**
+    *   Ganti data produk dummy dengan data nyata dari database backend seperti **Cloud Firestore**.
+    *   Terapkan **Firebase Authentication** untuk login pengguna yang aman dan nyata.
 
-2.  **Integrasikan Kembali `flutter_animate`:**
-    *   Tambahkan kembali impor `package:flutter_animate/flutter_animate.dart`.
-    *   Tambahkan kembali animasi satu per satu ke setiap widget di `login_screen.dart`.
-    *   Setelah menambahkan *setiap* animasi, jalankan `flutter analyze` untuk segera mengidentifikasi konflik atau kesalahan apa pun yang mungkin diperkenalkan oleh paket.
+2.  **Penyempurnaan Pengalaman Pengguna:**
+    *   **Pencarian & Filter:** Tambahkan bilah pencarian di layar beranda untuk memungkinkan pengguna menemukan produk dengan mudah.
+    *   **Animasi Lanjutan:** Perkenalkan animasi yang lebih kompleks (misalnya, animasi "tambahkan ke keranjang" atau transisi layar yang disesuaikan) menggunakan `flutter_animate` setelah stabilitas terbukti.
 
-3.  **Selesaikan Layar Login:**
-    *   Setelah semua animasi dipulihkan dan analisisnya bersih, layar login akan dianggap selesai dari perspektif visual dan fungsional dasar.
+3.  **Alur Checkout Lengkap:**
+    *   Buat alur checkout multi-langkah: alamat pengiriman, metode pembayaran, dan ringkasan pesanan.
+    *   Integrasikan dengan gateway pembayaran.
+
+4.  **Fitur Pengguna:**
+    *   Buat halaman profil pengguna untuk melihat riwayat pesanan, mengelola alamat, dan memperbarui informasi pribadi.
